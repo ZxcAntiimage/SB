@@ -1,0 +1,467 @@
+.shop {
+  color-scheme: dark;
+  color: #e1e5e4;
+  background:
+    radial-gradient(ellipse at 80% 0%, #293642 0, transparent 42rem), #10151b;
+  min-height: 100svh;
+}
+.shell {
+  width: min(1200px, 100%);
+  margin: auto;
+  padding: 1px clamp(16px, 4vw, 60px) 90px;
+}
+.shop main {
+  min-height: 46vh;
+}
+.trail,
+.tools,
+.thumbs,
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trail,
+.shop small,
+.inventory,
+.shop dt,
+.subtle {
+  color: #a9b6ba;
+}
+.trail,
+.shop small,
+.inventory,
+.fields label,
+.tools {
+  font:
+    normal 0.85rem/1.55 "Prata", serif;
+}
+.shop h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1.07;
+  font-weight: 400;
+  margin: 28px 0 40px;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.shop h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+.shop main a:hover,
+.trail a:hover {
+  color: white;
+  text-decoration: underline;
+}
+.catalog-layout,
+.split {
+  display: grid;
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+}
+.catalog-layout {
+  grid-template-columns: minmax(200px, 245px) minmax(0, 1fr);
+}
+.split {
+  grid-template-columns: 1.1fr 1fr;
+}
+.split > * {
+  min-width: 0;
+}
+.panel {
+  background: #181e24d9;
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 34px);
+}
+.fields {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+}
+.fields label {
+  display: grid;
+  gap: 6px;
+  color: #bbc6c8;
+}
+.fields input:not([type="checkbox"]),
+.fields select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #667077;
+  border-radius: 10px;
+  background: #10151b;
+  padding: 0 10px;
+  color: white;
+  font: inherit;
+}
+.price-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.primary,
+.tools button,
+.pages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.shop .primary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: #d9e2e2;
+  color: #172125;
+  font:
+    600 0.92rem "Prata", serif;
+}
+.primary:hover {
+  filter: brightness(1.08);
+}
+.shop button:disabled {
+  opacity: 0.5;
+}
+.shop :focus-visible {
+  outline: 2px solid #cadff1;
+  outline-offset: 3px;
+}
+.inventory {
+  margin: 0 0 16px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 16px;
+}
+.product-card small {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.72rem;
+}
+.product-card h2 {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  margin: 5px 0;
+}
+.product-card p {
+  color: #c3d1d3;
+}
+.photo {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+.placeholder {
+  position: relative;
+  display: grid;
+  place-content: center;
+  background: linear-gradient(135deg, #53585c, #393e42);
+  color: #c9cdd0;
+}
+.placeholder span {
+  font:
+    italic clamp(24px, 3.4vw, 50px) "Prata", serif;
+  letter-spacing: -0.1em;
+  opacity: 0.56;
+}
+.placeholder small {
+  position: absolute;
+  bottom: 6%;
+  left: 8%;
+  letter-spacing: 0.18em;
+  font-size: 0.62rem;
+  color: #c2c8c9;
+}
+.pages {
+  margin-top: 30px;
+  gap: 6px;
+}
+.pages a,
+.tools button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 4px 9px;
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+}
+.pages [aria-current],
+.thumbs [aria-pressed="true"] {
+  outline: 1px solid #d9e2e2;
+}
+.shop dl {
+  margin: 20px 0;
+}
+.shop dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.shop dd,
+.shop a {
+  overflow-wrap: anywhere;
+}
+.gallery {
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+}
+.gallery .photo {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.gallery > svg {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+.thumbs {
+  margin-top: 12px;
+}
+.thumbs button {
+  width: 70px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.thumbs .photo {
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+.thumbs .placeholder small {
+  display: none;
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 780px);
+  max-height: 94svh;
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  background: #161c21;
+  color: white;
+  padding: 15px;
+}
+.viewer::backdrop {
+  background: #070a10dd;
+}
+.viewer .tools {
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+.zoom-window {
+  overflow: auto;
+  max-height: 73svh;
+}
+.zoom-window .photo {
+  aspect-ratio: 1.2;
+  object-fit: contain;
+}
+.shop .notice,
+.shop .total {
+  margin: 22px 0;
+}
+.basket-row {
+  padding: 16px 0;
+  border-bottom: 1px solid #ffffff25;
+}
+.basket-row h3 {
+  font-size: 1.35rem;
+}
+.basket-row .tools {
+  margin-top: 10px;
+}
+.tools b {
+  margin-left: auto;
+}
+.fields .consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.consent input {
+  margin-top: 5px;
+}
+.consent a,
+.prose-shop a,
+.detail a {
+  text-decoration: underline;
+}
+.prose-shop {
+  max-width: 760px;
+}
+.prose-shop p + h2 {
+  margin-top: 26px;
+}
+.map {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.skeleton {
+  min-height: 160px;
+  background: #383e44;
+  animation: breathe 1.2s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 950px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .catalog-layout,
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .shop h1 {
+    margin: 22px 0 26px;
+  }
+  .product-grid {
+    gap: 20px 10px;
+  }
+  .panel {
+    border-radius: 16px;
+  }
+  .shell {
+    padding-bottom: 50px;
+  }
+  .price-range {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* Inner-page header: deliberately separate from the bespoke homepage header. */
+.shop-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 36px);
+  width: min(1440px, 100%);
+  min-height: 82px;
+  margin-inline: auto;
+  padding: 14px clamp(16px, 4vw, 60px);
+  border-bottom: 1px solid #87939d55;
+}
+.shop-header__brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  color: #e1e5e4;
+  font: 600 clamp(.98rem, 1.6vw, 1.12rem)/1.2 "Prata", serif;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+.shop-header__brand span:first-child {
+  color: #a9b6ba;
+  font-size: 1.45rem;
+}
+.shop-header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2.5vw, 34px);
+  color: #a9b6ba;
+  font: 400 .9rem/1.4 "Prata", serif;
+}
+.shop-header__nav a {
+  transition: color .18s ease;
+  white-space: nowrap;
+}
+.shop-header__nav a:hover,
+.shop-header__nav a[aria-current="page"] {
+  color: #e1e5e4;
+}
+.shop-shell {
+  width: min(1440px, 100%);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1px clamp(16px, 4vw, 60px) 90px;
+}
+.shop-shell > .trail {
+  margin-top: 24px;
+}
+.shop-shell main {
+  min-width: 0;
+}
+.shop-shell main > h1 {
+  margin-top: 28px;
+}
+.shop-shell .collection-cover {
+  min-width: 0;
+}
+.shop-shell .collection-cover img {
+  max-width: 100%;
+}
+.shop .split,
+.shop .catalog-layout {
+  min-width: 0;
+}
+.shop .panel {
+  min-width: 0;
+}
+.shop .panel a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .shop-header {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 18px;
+  }
+  .shop-header__nav {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 10px clamp(16px, 5vw, 28px);
+    font-size: .86rem;
+  }
+  .shop-shell {
+    padding-bottom: 76px;
+  }
+  .shop-shell > .trail {
+    margin-top: 18px;
+    font-size: .78rem;
+  }
+  .shop-shell main > h1 {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 380px) {
+  .shop-header__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-header__nav a {
+    transition: none;
+  }
+}

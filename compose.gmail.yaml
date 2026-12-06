@@ -1,0 +1,9 @@
+services:
+  backend:
+    environment:
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: "587"
+      SMTP_USER: fasionergg@gmail.com
+      SMTP_FROM: fasionergg@gmail.com
+      ORDER_NOTIFY_EMAIL: fasionergg@gmail.com
+      SMTP_PASS: ${SMTP_PASS:?Set a new Google app password in the local .env file}
