@@ -1,5 +1,7 @@
 import Link from "next/link"
 import StaggeredMenu from "@workspace/ui/components/StaggeredMenu"
+import Image from "next/image"
+import Logo from "@/public/icons/logo.svg"
 
 const items = [
   {label: "Главная", link: "/"},
@@ -18,7 +20,10 @@ const socialItems = [
 ]
 export default function Header() {
   return <header className="shop-header">
-    <Link href="/" className="shop-header__brand"><span aria-hidden="true">✦</span><span>Серебряный Бутик</span></Link>
+    <Link href="/" className="shop-header__brand flex flex-row items-center">
+    <span aria-hidden="true">
+      <Image src={Logo} alt="логотип" width={64} height={32}  />
+    </span><span>Серебряный Бутик</span></Link>
     <nav className="shop-header__nav" aria-label="Основная навигация">
       <a className="glass-control" href={socialItems[0]!.link} target="_blank" rel="noopener noreferrer">Ozon ↗</a>
       <StaggeredMenu items={items} socialItems={socialItems} />
