@@ -1,4 +1,3 @@
-// Same-origin endpoint for browsers. The Go service is reachable only inside Compose.
 export async function POST(request: Request) {
   const key = request.headers.get("Idempotency-Key")
   if (!key || key.length > 160) return Response.json({error:"invalid idempotency key"}, {status:400})

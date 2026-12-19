@@ -1,4 +1,3 @@
-import { Shop } from "@/components/Shop"
 import { seo } from "@/lib/seo"
 import Basket from "@/views/basket/ui/ui"
 export const metadata = {
@@ -11,8 +10,6 @@ export const metadata = {
 }
 export default function Page() {
   return (
-    <Shop title="Корзина">
       <Basket />
-    </Shop>
   )
 }

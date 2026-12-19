@@ -1,20 +1,5 @@
-import "./catalog.css"
-import { Shop } from "@/components/Shop"
-export default function Loading() {
+export default function Loader() {
   return (
-    <Shop title="Каталог украшений" catalog>
-      <div
-        role="status"
-        aria-label="Загрузка изделий"
-        className="catalog-layout atelier"
-      >
-        <div className="panel skeleton" />
-        <div className="product-grid">
-          {Array.from({ length: 12 }, (_, i) => (
-            <div className="photo skeleton" key={i} />
-          ))}
-        </div>
-      </div>
-    </Shop>
+    <div className="flex h-10 w-10 animate-spin items-center justify-center rounded-full border-4 border-primary border-t-transparent"></div>
   )
 }

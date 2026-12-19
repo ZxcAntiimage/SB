@@ -2,39 +2,36 @@
 import Dock from "@workspace/ui/components/Dock"
 import { House, LayoutGrid, ShoppingCart, MapPin } from "lucide-react"
 import { useSelector } from "react-redux"
-import type { RootState } from "@/shared/lib/redux/store"
+
 import { usePathname, useRouter } from "next/navigation"
 
 export default function DockNav() {
   const router = useRouter()
-  const path = usePathname()
-  const count = useSelector((state: RootState) =>
-    state.basket.reduce((sum, row) => sum + row.quantity, 0)
-  )
+  const pathname = usePathname()
+
   const items = [
     {
       icon: <House />,
-      active: path === "/",
+      active: pathname === "/",
       label: "Главная",
       onClick: () => router.push("/"),
     },
     {
       icon: <LayoutGrid />,
-      active: path.startsWith("/catalog"),
+      active: pathname === "/catalog",
       label: "Каталог",
       onClick: () => router.push("/catalog"),
     },
     {
       icon: <ShoppingCart />,
-      active: path === "/basket",
-      badge: count || undefined,
+      active: pathname === "/basket",
       label: "Корзина",
       onClick: () => router.push("/basket"),
     },
     {
       icon: <MapPin />,
       label: "Контакты",
-      active: path === "/contacts",
+      active: pathname === "/contacts",
       onClick: () => router.push("/contacts"),
     },
   ]
