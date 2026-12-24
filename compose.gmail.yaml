@@ -2,6 +2,7 @@ services:
   backend:
     environment:
       SMTP_HOST: smtp.gmail.com
+      MAIL_DETAILS: ${GMAIL_DETAILS:-false}
       SMTP_PORT: "587"
       SMTP_USER: fasionergg@gmail.com
       SMTP_FROM: fasionergg@gmail.com

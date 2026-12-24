@@ -1,24 +1,27 @@
-import { Card, CardContent, CardFooter, CardHeader } from "@workspace/ui/components/card"
-import { Product } from "../model/types"
 import Image from "next/image"
-
-interface ProductCardProps {
-    product: Product
-}
-
-export default function ProductCard({product}: ProductCardProps){
-    return(
-        <Card>
-            <CardHeader>
-                <Image src={product.image} alt="Изделия" loading="lazy" width={300} height={300} />
-            </CardHeader>
-            <CardContent>
-                <h2>{product.name}</h2>
-                <span>{product.type}</span>
-            </CardContent>
-            <CardFooter>
-                <span>{product.price.toFixed(2)} ₽</span>
-            </CardFooter>
-        </Card>
-    )
+import Link from "next/link"
+import { type Product, productPath } from "../model/types"
+import { rub } from "../api/getProducts"
+import { ArrowUpRight } from "lucide-react"
+export default function ProductCard({ product: p }: { product: Product }) {
+  return (
+    <Link href={productPath(p.id)} className="product-card">
+      <div className="jewel">
+        <Image
+          fill
+          sizes="(max-width:950px) 46vw, 31vw"
+          src={p.image}
+          alt={p.name}
+        />
+        <span className="glass-control">
+          <ArrowUpRight />
+        </span>
+      </div>
+      <small>
+        {p.id} · {p.weight} г
+      </small>
+      <h2>{p.name}</h2>
+      <p>{rub(p.price)}</p>
+    </Link>
+  )
 }

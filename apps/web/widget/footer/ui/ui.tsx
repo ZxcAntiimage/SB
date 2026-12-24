@@ -51,7 +51,14 @@ export default function Footer() {
               Канал в Max
             </a>
 
-            <a className="glass-control" href="https://www.ozon.ru/seller/serebryanyy-butik/" target="_blank" rel="noopener noreferrer"><ShoppingBag className="h-4 w-4" /> Ozon</a>
+            <a
+              className="glass-control"
+              href="https://www.ozon.ru/seller/serebryanyy-butik/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ShoppingBag className="h-4 w-4" /> Ozon
+            </a>
             <a
               href="https://www.wildberries.ru/seller/250009271"
               target="_blank"
@@ -89,7 +96,15 @@ export default function Footer() {
                   Корзина
                 </Link>
               </li>
-              <li><a href="https://www.ozon.ru/seller/serebryanyy-butik/" target="_blank" rel="noopener noreferrer">Витрина на Ozon</a></li>
+              <li>
+                <a
+                  href="https://www.ozon.ru/seller/serebryanyy-butik/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Витрина на Ozon
+                </a>
+              </li>
               <li>
                 <a
                   href="https://www.wildberries.ru/seller/250009271"
@@ -156,7 +171,9 @@ export default function Footer() {
         <span>
           © {new Date().getFullYear()} Silver BOUTIQUE. Все права защищены.
         </span>
-        <span>Серебряный Бутик · Украшения</span>
+        <Link href="/terms">Доставка и возврат</Link>
+        <Link href="/privacy">Политика конфиденциальности</Link>
+        <Link href="/consent">Согласие на обработку данных</Link>
       </div>
     </footer>
   )

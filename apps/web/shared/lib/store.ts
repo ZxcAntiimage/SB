@@ -1,12 +1,14 @@
+import basket from "@/features/basket/model/basketSlice"
 
 import { configureStore } from "@reduxjs/toolkit"
-import {productReducer} from "@/entities/product"
-export const makeStore: () => ReturnType<typeof configureStore> = () => {
-    return configureStore({
-        reducer: {
-            product: productReducer
-        }
-    })
+import { productReducer } from "@/entities/product"
+export const makeStore = () => {
+  return configureStore({
+    reducer: {
+      basket,
+      product: productReducer,
+    },
+  })
 }
 
 export type AppStore = ReturnType<typeof makeStore>

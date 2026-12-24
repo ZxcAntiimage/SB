@@ -5,18 +5,20 @@ import { productPath } from "@/entities/product/model/types"
 import { JsonLd, origin, seo } from "@/lib/seo"
 import Detail from "./Detail"
 type Props = { params: Promise<{ id: string }> }
+function productFromPath(id: string) {
+  try {
+    return getProduct(decodeURIComponent(id))
+  } catch {
+    return undefined
+  }
+}
 export async function generateMetadata({ params }: Props) {
-  const p = await getProduct((await params).id)
+  const p = productFromPath((await params).id)
   if (!p) notFound()
-  return seo(
-    p.name + " · " + p.id,
-    p.description,
-    productPath(p.id),
-    p.images[0]
-  )
+  return seo(p.name + " · " + p.id, p.description, productPath(p.id), p.image)
 }
 export default async function Page({ params }: Props) {
-  const p = await getProduct((await params).id)
+  const p = productFromPath((await params).id)
   if (!p) notFound()
   return (
     <Shop title={p.name} crumb>
@@ -27,8 +29,20 @@ export default async function Page({ params }: Props) {
           name: p.name,
           sku: p.id,
           description: p.description,
-          image: p.images.map((url) => new URL(url, origin).href),
-          material: p.metal,
+          image: [p.image, ...p.gallery].map(
+            (src) => new URL(src, origin).href
+          ),
+          material: "Серебро",
+          weight: {
+            "@type": "QuantitativeValue",
+            value: p.weight,
+            unitCode: "GRM",
+          },
+          additionalProperty: {
+            "@type": "PropertyValue",
+            name: "Покрытие",
+            value: p.coating,
+          },
           offers: {
             "@type": "Offer",
             price: p.price,

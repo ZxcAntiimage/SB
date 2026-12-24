@@ -1,24 +1,10 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { Product } from '../model/types';
-
-export const productApi = createApi({
-  reducerPath: 'productApi',
-  baseQuery: fetchBaseQuery({
-    baseUrl: '', 
-  }),
-  tagTypes: ['Product'],
-  endpoints: (builder) => ({
-    getProducts: builder.query<Product[], void>({
-      query: () => '/products',
-      providesTags: (result) =>
-        result
-          ? [
-              ...result.map(({ id }) => ({ type: 'Product' as const, id })),
-              { type: 'Product', id: 'LIST' },
-            ]
-          : [{ type: 'Product', id: 'LIST' }],
-    }),
-  }),
-});
-
-export const { useGetProductsQuery } = productApi;
+import catalog from "@/lib/catalog.json"
+export function getProducts() {
+  return catalog
+}
+export function getProduct(id: string) {
+  return catalog.find((p) => p.id === id)
+}
+export function rub(value: number) {
+  return value.toLocaleString("ru-RU") + " ₽"
+}

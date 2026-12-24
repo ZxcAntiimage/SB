@@ -4,9 +4,12 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm install --global pnpm@11.25.0
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY packages ./packages
-COPY apps/web ./apps/web
+COPY apps/web/package.json ./apps/web/package.json
 RUN pnpm install --frozen-lockfile
+COPY apps/web ./apps/web
+ARG NEXT_PUBLIC_SELLER
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ENV NEXT_PUBLIC_SELLER=$NEXT_PUBLIC_SELLER
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN pnpm --filter web build
 

@@ -1,3 +1,4 @@
+import Image from "next/image"
 export function Photo({
   src,
   name,
@@ -8,7 +9,9 @@ export function Photo({
   view?: number
 }) {
   return src ? (
-    <img
+    <Image
+      width={720}
+      height={900}
       className="photo"
       src={src}
       alt={name + ", вид " + (view + 1)}

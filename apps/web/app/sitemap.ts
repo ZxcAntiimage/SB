@@ -10,6 +10,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/catalog",
     "/contacts",
     "/privacy",
+    "/terms",
+    "/consent",
     ...items.map((p) => productPath(p.id)),
   ].map((path) => ({ url: origin + path }))
 }

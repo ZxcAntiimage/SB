@@ -465,3 +465,29 @@
     transition: none;
   }
 }
+.jewel{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:1/1.12;background:#202934}
+.jewel img,.basket-row img{object-fit:cover}
+.jewel span{position:absolute;bottom:16px;right:16px;padding:10px}
+@media(prefers-reduced-motion:no-preference){
+ .jewel img{transition:transform .65s ease}
+ .product-card:hover img{transform:scale(1.055)}
+}
+.basket-row a{display:flex;align-items:center;gap:18px}
+.basket-row img{height:95px;border-radius:12px}
+.shop .tools button{padding:9px 14px;min-width:42px}
+.shop textarea{width:100%;padding:12px;border:1px solid #87939d88;border-radius:16px;resize:vertical}
+.shop .prose-shop{line-height:1.85}
+.shop .prose-shop p+p{margin-top:14px}
+.shop .fields input,.shop textarea{font-size:16px!important}
+.shop .fields [role=alert]{color:#ffbcb6}
+.shop .contact-link{font-size:clamp(1rem,2.4vw,2rem);padding-block:14px;border-bottom:1px solid #87939d55}
+@media(max-width:600px){.shop main>h1{font-size:clamp(1.65rem,7.6vw,2.4rem)}}
+.showcase{width:100%;display:block;cursor:zoom-in}
+.showcase img{object-fit:contain}
+.full-product{position:relative;height:74svh}
+.full-product img{object-fit:contain}
+.shop .thumbs button{cursor:pointer;width:clamp(48px,7vw,70px)}
+.shop .thumbs button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+.market-links{padding:18px 0}
+.market-links div{display:flex;gap:12px;flex-wrap:wrap}
+.market-links a{flex:1;justify-content:space-between;min-height:56px;padding-inline:20px}
